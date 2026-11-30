@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../config/bootstrap.php';$s=db()->prepare('SELECT p.* FROM photos p JOIN visitors v ON v.id=p.visitor_id WHERE p.id=? AND p.public_display=1 AND v.public_display=1');$s->execute([(int)($_GET['id']??0)]);$p=$s->fetch();if(!$p){http_response_code(404);exit;}try{$path=safe_photo_path($p['stored_path']);}catch(Throwable $e){http_response_code(404);exit;}header('Content-Type: '.$p['mime_type']);header('Content-Length: '.filesize($path));header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');readfile($path);

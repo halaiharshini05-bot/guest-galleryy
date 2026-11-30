@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../config/bootstrap.php';admin_required();$s=db()->prepare('SELECT * FROM photos WHERE id=?');$s->execute([(int)($_GET['id']??0)]);$p=$s->fetch();if(!$p){http_response_code(404);exit;}try{$path=safe_photo_path($p['stored_path']);}catch(Throwable $e){http_response_code(404);exit;}header('Content-Type: '.$p['mime_type']);header('X-Content-Type-Options: nosniff');readfile($path);

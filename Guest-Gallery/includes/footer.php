@@ -1,0 +1,1 @@
+</main><footer class="site-footer"><span>Guest Gallery</span><span>Every Visitor. Every Moment. Every Memory.</span></footer></body></html>
